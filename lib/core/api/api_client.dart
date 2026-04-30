@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
+import 'package:test_29_04_26/feature/auth/register/data/model/reigster_model.dart';
 import '../../feature/auth/login/data/model/login_model.dart';
 import '../../feature/home_main/home/data/model/home_model.dart';
 part 'api_client.g.dart';
@@ -11,6 +12,15 @@ abstract class ApiClient {
   @POST("/travel/login")
   Future<LoginModel> login(@Body() Map<String, dynamic> body);
 
+  @POST("/travel/signup")
+  Future<RegisterModel> register(@Body() Map<String, dynamic> body);
+
   @GET("/travel/home")
   Future<HomeModel> home();
+
+  @POST("/travel/flights/search")
+  Future<Map<String, dynamic>> searchFlights(@Body() Map<String, dynamic> body);
+
+  @POST("/travel/logout")
+  Future<void> logout(@Body() Map<String, dynamic> body);
 }

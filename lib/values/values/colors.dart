@@ -11,5 +11,6 @@ abstract class AppColor {
   static const Color transparent = Colors.transparent;
   static const Color grey = Color(0xFF536269);
   static const Color lightGrey = Color(0xFF49657B);
-  static const Color bottomnav = Color.fromARGB(65, 23, 32, 94);
+  static const Color bottomnav = Color(0xFF566194);
+  static const Color textfield = Color(0xFFF6F7F8);
 }

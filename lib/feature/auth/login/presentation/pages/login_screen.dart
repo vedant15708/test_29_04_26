@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:test_29_04_26/core/router/route_extensions.dart';
 import '../../../../../core/router/app_routes.dart';
+import '../../../../../generated/l10n.dart';
 import '../../../../../values/values/colors.dart';
 import '../../../../../values/values/style.dart' as AppTextStyle;
 import '../../../../../widgets/button_widget.dart';
@@ -42,24 +43,39 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       body: Column(
         children: [
           Container(
-            height: 280.h,
             width: double.infinity,
-            padding: EdgeInsets.only(top: 60.h, left: 16.w),
+            padding: EdgeInsets.only(
+              top: MediaQuery.of(context).padding.top + 16.h,
+              left: 16.w,
+              right: 16.w,
+              bottom: 20.h,
+            ),
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [AppColor.primary, AppColor.primaryColorDark],
               ),
             ),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(width: 4.w, height: 60.h, color: Colors.white),
-                19.horizontalSpace,
-                Text(
-                  "Hello !",
-                  style: AppTextStyle.Bold.copyWith(
-                    color: Colors.white,
-                    fontSize: 28.sp,
-                  ),
+                GestureDetector(
+                  onTap: () => context.goTo(AppRoutes.register),
+                  child: const Icon(Icons.arrow_back, color: Colors.white),
+                ),
+                20.verticalSpace,
+
+                Row(
+                  children: [
+                    Container(width: 4.w, height: 60.h, color: Colors.white),
+                    19.horizontalSpace,
+                    Text(
+                      S.of(context).hello,
+                      style: AppTextStyle.Bold.copyWith(
+                        color: Colors.white,
+                        fontSize: 28.sp,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -83,9 +99,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       initialCountryCode: 'US',
                       showCountryFlag: false,
                       onChanged: (phone) {
-                        phoneNumber = "${phone.countryCode} ${phone.number}";
-                        print("--->>>$phoneNumber"); //Check?
-                        // phone.completeNumber;
+                        phoneNumber = phone.completeNumber;
                       },
                       decoration: const InputDecoration(
                         border: InputBorder.none,
@@ -97,7 +111,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                   16.verticalSpace,
 
-                  Text("Password", style: AppTextStyle.Medium),
+                  Text(S.of(context).password, style: AppTextStyle.Medium),
                   8.verticalSpace,
 
                   _inputWrapper(
@@ -132,10 +146,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   40.verticalSpace,
 
                   ButtonWidget(
-                    text: "Login",
+                    text: S.of(context).login,
                     isLoading: state.isLoading,
                     onTap: () {
-                      print("phoneNumber==>$phoneNumber");
                       ref
                           .read(authNotifierProvider.notifier)
                           .login(phoneNumber, passwordController.text);

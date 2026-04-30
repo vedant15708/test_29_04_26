@@ -1,8 +1,13 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_29_04_26/values/values/export.dart';
-import '../../data/model/home_model.dart';
+import 'package:test_29_04_26/core/router/app_routes.dart';
+import 'package:test_29_04_26/values/values/colors.dart';
+import '../../../../../core/router/route_extensions.dart';
+import '../../../../../generated/assets.dart';
+import '../../../../../values/values/extensions/widget_ext.dart';
 import '../providers/home_notifier.dart';
 import '../widgets/category_item.dart';
 import '../widgets/destination_card.dart';
@@ -16,8 +21,9 @@ class HomeScreen extends ConsumerWidget {
     final state = ref.watch(homeNotifierProvider);
 
     return Scaffold(
+      extendBody: true,
       backgroundColor: Colors.transparent,
-      bottomNavigationBar: _buildBottomNav(),
+      bottomNavigationBar: _buildBottomNav(context),
 
       body: Container(
         decoration: const BoxDecoration(
@@ -78,10 +84,8 @@ class HomeScreen extends ConsumerWidget {
                       width: double.infinity,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20.r),
-                        image: const DecorationImage(
-                          image: AssetImage(
-                            "assets/images/background_home.jpg",
-                          ),
+                        image: DecorationImage(
+                          image: AssetImage(Assets.images.backgroundHome.path),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -134,7 +138,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     24.verticalSpace,
                     Text("Best Offers", style: AppTextStyle.SemiBold),
-                    SizedBox(height: 12.h),
+                    12.verticalSpace,
 
                     SizedBox(
                       height: 220.h,
@@ -154,7 +158,7 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ),
 
-                    SizedBox(height: 80.h),
+                    80.verticalSpace,
                   ],
                 ),
               );
@@ -180,31 +184,80 @@ class HomeScreen extends ConsumerWidget {
     }
   }
 
-  Widget _buildBottomNav() {
-    return Container(
-      height: 70.h,
-      margin: EdgeInsets.all(12.w),
-      decoration: BoxDecoration(color: Color(0xFF17205EA6)),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+  Widget _buildBottomNav(BuildContext context) {
+    return SizedBox(
+      height: 80,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
         children: [
-          const Icon(Icons.home, color: Colors.white),
-          const Icon(Icons.confirmation_num_outlined, color: Colors.white),
-
           Container(
-            height: 60.h,
-            width: 60.h,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.white,
+            height: 75,
+            decoration: BoxDecoration(color: AppColor.bottomnav),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                const Icon(Icons.home, color: Colors.white, size: 28),
+                const Icon(
+                  Icons.confirmation_num_outlined,
+                  color: Colors.white,
+                  size: 28,
+                ),
+                60.horizontalSpace,
+
+                GestureDetector(
+                  onTap: () {
+                    context.goTo(AppRoutes.flight);
+                  },
+                  child: Transform.rotate(
+                    angle: math.pi / 2,
+                    child: Icon(Icons.flight, color: Colors.white, size: 28),
+                  ),
+                ),
+                const Icon(Icons.person, color: Colors.white, size: 28),
+              ],
             ),
-            child: const Icon(Icons.search, color: Colors.blue),
           ),
 
-          const Icon(Icons.flight, color: Colors.white),
-          const Icon(Icons.person, color: Colors.white),
+          Positioned(
+            top: 0,
+            child: Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                CustomPaint(size: const Size(60, 75), painter: MapPinPainter()),
+                const Positioned(
+                  top: 12,
+                  child: Icon(Icons.search, color: Color(0xFF104ECA), size: 32),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
+}
+
+class MapPinPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.fill;
+
+    final path = Path();
+    final radius = size.width / 2;
+    path.moveTo(size.width / 2, size.height);
+    path.quadraticBezierTo(size.width, size.height * 0.7, size.width, radius);
+    path.arcToPoint(
+      Offset(0, radius),
+      radius: Radius.circular(radius),
+      clockwise: false,
+    );
+    path.quadraticBezierTo(0, size.height * 0.7, size.width / 2, size.height);
+    canvas.drawShadow(path, Colors.black.withOpacity(0.5), 6.0, false);
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
