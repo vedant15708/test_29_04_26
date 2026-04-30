@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+
+  "login": "Login",
+  "signup": "Signup",
+  "hello": "hello ! ",
+  "createAccount": "Create Account",
+  "email": "Email",
+  "password": "Password",
+  "searchFlights": "Search Flights",
+  "boardingPass": "Boarding Pass",
+  "term1": "By continuing, you agree to the ",
+  "term2": "Terms of Service",
+  "term3": " and ",
+  "PrivacyPolicy": "Privacy Policy"
+
+}
