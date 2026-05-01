@@ -7,7 +7,9 @@ import 'package:test_29_04_26/core/router/app_routes.dart';
 import 'package:test_29_04_26/values/values/colors.dart';
 import '../../../../../core/router/route_extensions.dart';
 import '../../../../../generated/assets.dart';
+import '../../../../../generated/l10n.dart';
 import '../../../../../values/values/extensions/widget_ext.dart';
+import '../../../../auth/logout/provider/logout_provider.dart';
 import '../providers/home_notifier.dart';
 import '../widgets/category_item.dart';
 import '../widgets/destination_card.dart';
@@ -20,6 +22,18 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(homeNotifierProvider);
 
+    ref.listen<AsyncValue<void>>(logoutNotifierProvider, (prev, next) {
+      if (prev?.isLoading == true && !next.isLoading) {
+        if (next.hasError) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(next.error.toString())));
+        } else {
+          context.goTo(AppRoutes.login);
+        }
+      }
+    });
+
     return Scaffold(
       extendBody: true,
       backgroundColor: Colors.transparent,
@@ -28,7 +42,7 @@ class HomeScreen extends ConsumerWidget {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFFE9EEF8), Color(0xFFB7C6E6)],
+            colors: [AppColor.homeGradientStart, AppColor.homeGradientEnd],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -74,6 +88,13 @@ class HomeScreen extends ConsumerWidget {
                           ],
                         ),
                         const Icon(Icons.notifications_none),
+                        5.horizontalSpace,
+                        GestureDetector(
+                          onTap: () {
+                            ref.read(logoutNotifierProvider.notifier).logout(1);
+                          },
+                          child: const Icon(Icons.logout),
+                        ),
                       ],
                     ),
 
@@ -94,7 +115,7 @@ class HomeScreen extends ConsumerWidget {
                         child: Align(
                           alignment: Alignment.bottomLeft,
                           child: Text(
-                            "Let’s Discover\nA New Country !",
+                            S.of(context).discoverCountry,
                             style: AppTextStyle.Bold.copyWith(
                               color: Colors.black,
                               fontSize: 18.sp,
@@ -117,7 +138,10 @@ class HomeScreen extends ConsumerWidget {
 
                     24.verticalSpace,
 
-                    Text("Explore Destination", style: AppTextStyle.SemiBold),
+                    Text(
+                      S.of(context).exploreDestination,
+                      style: AppTextStyle.SemiBold,
+                    ),
                     12.verticalSpace,
 
                     SizedBox(
@@ -137,7 +161,10 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ),
                     24.verticalSpace,
-                    Text("Best Offers", style: AppTextStyle.SemiBold),
+                    Text(
+                      S.of(context).bestOffers,
+                      style: AppTextStyle.SemiBold,
+                    ),
                     12.verticalSpace,
 
                     SizedBox(
@@ -206,7 +233,7 @@ class HomeScreen extends ConsumerWidget {
 
                 GestureDetector(
                   onTap: () {
-                    context.goTo(AppRoutes.flight);
+                    context.goTo(AppRoutes.book);
                   },
                   child: Transform.rotate(
                     angle: math.pi / 2,
@@ -226,7 +253,11 @@ class HomeScreen extends ConsumerWidget {
                 CustomPaint(size: const Size(60, 75), painter: MapPinPainter()),
                 const Positioned(
                   top: 12,
-                  child: Icon(Icons.search, color: Color(0xFF104ECA), size: 32),
+                  child: Icon(
+                    Icons.search,
+                    color: AppColor.searchIconBlue,
+                    size: 32,
+                  ),
                 ),
               ],
             ),

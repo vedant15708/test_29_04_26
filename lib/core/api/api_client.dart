@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:test_29_04_26/feature/auth/register/data/model/reigster_model.dart';
 import '../../feature/auth/login/data/model/login_model.dart';
+import '../../feature/home_main/bording_pass/data/model/boarding_pass_model.dart';
 import '../../feature/home_main/home/data/model/home_model.dart';
 part 'api_client.g.dart';
 
@@ -19,9 +20,11 @@ abstract class ApiClient {
   Future<HomeModel> home();
 
   @POST("/travel/flights/search")
-  Future<Map<String, dynamic>> searchFlights(@Body() Map<String, dynamic> body);
+  Future<dynamic> searchFlights(@Body() Map<String, dynamic> body);
 
-  // morning commit
+  @GET("/travel/booking/{id}")
+  Future<BoardingPassModel> getBoardingPass();
+
   @POST("/travel/logout")
   Future<void> logout(@Body() Map<String, dynamic> body);
 }

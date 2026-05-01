@@ -2,6 +2,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../../core/network/connectivity/connectivity.dart';
 import '../../../../../core/router/app_routes.dart';
 import '../../../../../core/router/route_extensions.dart';
 import '../../../../../generated/l10n.dart';
@@ -18,14 +19,6 @@ class SignupScreen extends ConsumerStatefulWidget {
 }
 
 class _SignupScreenState extends ConsumerState<SignupScreen> {
-  Future<bool> _checkInternet() async {
-    var connectivityResult = await (Connectivity().checkConnectivity());
-    if (connectivityResult.contains(ConnectivityResult.none)) {
-      return false;
-    }
-    return true;
-  }
-
   final _formKey = GlobalKey<FormState>();
   final FullName = TextEditingController();
   final email = TextEditingController();
@@ -106,6 +99,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         controller: FullName,
                         hintText: "Jessica Roy",
                         prefixIcon: Icons.person,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Full Name is required";
+                          }
+                          return null;
+                        },
                       ),
 
                       _label("Email"),
@@ -134,6 +133,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         inputFormatters: [
                           FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
                         ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Mobile number is required";
+                          }
+                          return null;
+                        },
                       ),
 
                       _label("Password"),
@@ -141,6 +146,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         controller: passwordController,
                         obscureText: !isPasswordVisible,
                         prefixIcon: Icons.lock,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Password is required";
+                          }
+                          return null;
+                        },
                         suffixIcon: IconButton(
                           icon: Icon(
                             isPasswordVisible
@@ -159,6 +170,15 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       CustomAppTextField(
                         obscureText: !isPasswordVisible,
                         prefixIcon: Icons.lock,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Please confirm your password";
+                          }
+                          if (value != passwordController.text) {
+                            return "Passwords do not match";
+                          }
+                          return null;
+                        },
                         suffixIcon: IconButton(
                           icon: Icon(
                             isPasswordVisible
@@ -229,7 +249,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               return;
                             }
 
-                            bool isConnected = await _checkInternet();
+                            bool isConnected = await checkInternet();
                             if (!isConnected) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(

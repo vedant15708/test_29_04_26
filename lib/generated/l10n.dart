@@ -138,6 +138,186 @@ class S {
       args: [],
     );
   }
+
+  /// `Let’s Discover\nA New Country !`
+  String get discoverCountry {
+    return Intl.message(
+      'Let’s Discover\nA New Country !',
+      name: 'discoverCountry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Explore Destination`
+  String get exploreDestination {
+    return Intl.message(
+      'Explore Destination',
+      name: 'exploreDestination',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Best Offers`
+  String get bestOffers {
+    return Intl.message('Best Offers', name: 'bestOffers', desc: '', args: []);
+  }
+
+  /// `Book Your Flight`
+  String get bookYourFlight {
+    return Intl.message(
+      'Book Your Flight',
+      name: 'bookYourFlight',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location`
+  String get location {
+    return Intl.message('Location', name: 'location', desc: '', args: []);
+  }
+
+  /// `Destination`
+  String get destination {
+    return Intl.message('Destination', name: 'destination', desc: '', args: []);
+  }
+
+  /// `Departure`
+  String get departure {
+    return Intl.message('Departure', name: 'departure', desc: '', args: []);
+  }
+
+  /// `Return`
+  String get returnDate {
+    return Intl.message('Return', name: 'returnDate', desc: '', args: []);
+  }
+
+  /// `Passenger`
+  String get passenger {
+    return Intl.message('Passenger', name: 'passenger', desc: '', args: []);
+  }
+
+  /// `Select Date`
+  String get selectDate {
+    return Intl.message('Select Date', name: 'selectDate', desc: '', args: []);
+  }
+
+  /// `One Way`
+  String get oneWay {
+    return Intl.message('One Way', name: 'oneWay', desc: '', args: []);
+  }
+
+  /// `Round Trip`
+  String get roundTrip {
+    return Intl.message('Round Trip', name: 'roundTrip', desc: '', args: []);
+  }
+
+  /// `Multicity`
+  String get multicity {
+    return Intl.message('Multicity', name: 'multicity', desc: '', args: []);
+  }
+
+  /// `Select Your Flight`
+  String get selectYourFlight {
+    return Intl.message(
+      'Select Your Flight',
+      name: 'selectYourFlight',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Economy`
+  String get economy {
+    return Intl.message('Economy', name: 'economy', desc: '', args: []);
+  }
+
+  /// `No flights found`
+  String get noFlightsFound {
+    return Intl.message(
+      'No flights found',
+      name: 'noFlightsFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Non-stop`
+  String get nonStop {
+    return Intl.message('Non-stop', name: 'nonStop', desc: '', args: []);
+  }
+
+  /// `{count} stops(s)`
+  String stopsCount(Object count) {
+    return Intl.message(
+      '$count stops(s)',
+      name: 'stopsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} passenger(s)`
+  String passengersCount(Object count) {
+    return Intl.message(
+      '$count passenger(s)',
+      name: 'passengersCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Failed to load boarding pass.\n(Connect to private network)`
+  String get failedToLoadBoardingPass {
+    return Intl.message(
+      'Failed to load boarding pass.\n(Connect to private network)',
+      name: 'failedToLoadBoardingPass',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PRINT`
+  String get print {
+    return Intl.message('PRINT', name: 'print', desc: '', args: []);
+  }
+
+  /// `Airline`
+  String get airline {
+    return Intl.message('Airline', name: 'airline', desc: '', args: []);
+  }
+
+  /// `Date`
+  String get date {
+    return Intl.message('Date', name: 'date', desc: '', args: []);
+  }
+
+  /// `Duration`
+  String get duration {
+    return Intl.message('Duration', name: 'duration', desc: '', args: []);
+  }
+
+  /// `Class`
+  String get flightClass {
+    return Intl.message('Class', name: 'flightClass', desc: '', args: []);
+  }
+
+  /// `Gate`
+  String get gate {
+    return Intl.message('Gate', name: 'gate', desc: '', args: []);
+  }
+
+  /// `Terminal`
+  String get terminal {
+    return Intl.message('Terminal', name: 'terminal', desc: '', args: []);
+  }
+
+  /// `Flight`
+  String get flight {
+    return Intl.message('Flight', name: 'flight', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

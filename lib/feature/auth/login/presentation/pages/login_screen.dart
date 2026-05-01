@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:test_29_04_26/core/router/route_extensions.dart';
+import '../../../../../core/network/connectivity/connectivity.dart';
 import '../../../../../core/router/app_routes.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../../values/values/colors.dart';
@@ -19,6 +20,7 @@ class LoginScreen extends ConsumerStatefulWidget {
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final passwordController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
 
   String phoneNumber = '';
   bool isPasswordVisible = false;
@@ -82,79 +84,102 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
 
           Expanded(
-            child: Container(
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("Mobile", style: AppTextStyle.Medium),
-                  8.verticalSpace,
+            child: Form(
+              key: _formKey,
+              child: Container(
+                padding: EdgeInsets.all(16.w),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade100,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(30.r),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text("Mobile", style: AppTextStyle.Medium),
+                    8.verticalSpace,
 
-                  _inputWrapper(
-                    child: IntlPhoneField(
-                      initialCountryCode: 'US',
-                      showCountryFlag: false,
-                      onChanged: (phone) {
-                        phoneNumber = phone.completeNumber;
-                      },
-                      decoration: const InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Enter phone number',
-                        counterText: "",
+                    _inputWrapper(
+                      child: IntlPhoneField(
+                        initialCountryCode: 'US',
+                        showCountryFlag: false,
+                        onChanged: (phone) {
+                          phoneNumber = phone.completeNumber;
+                        },
+                        validator: (phone) {
+                          if (phone == null || phone.number.isEmpty) {
+                            return 'Phone number is required';
+                          }
+                          return null;
+                        },
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                          hintText: 'Enter phone number',
+                          counterText: "",
+                        ),
                       ),
                     ),
-                  ),
 
-                  16.verticalSpace,
+                    16.verticalSpace,
 
-                  Text(S.of(context).password, style: AppTextStyle.Medium),
-                  8.verticalSpace,
+                    Text(S.of(context).password, style: AppTextStyle.Medium),
+                    8.verticalSpace,
 
-                  _inputWrapper(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: passwordController,
-                            obscureText: !isPasswordVisible,
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              hintText: 'password',
+                    _inputWrapper(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: passwordController,
+                              obscureText: !isPasswordVisible,
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                hintText: 'password',
+                              ),
                             ),
                           ),
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            setState(() {
-                              isPasswordVisible = !isPasswordVisible;
-                            });
-                          },
-                          icon: Icon(
-                            isPasswordVisible
-                                ? Icons.visibility
-                                : Icons.visibility_off,
+                          IconButton(
+                            onPressed: () {
+                              setState(() {
+                                isPasswordVisible = !isPasswordVisible;
+                              });
+                            },
+                            icon: Icon(
+                              isPasswordVisible
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
 
-                  40.verticalSpace,
+                    40.verticalSpace,
 
-                  ButtonWidget(
-                    text: S.of(context).login,
-                    isLoading: state.isLoading,
-                    onTap: () {
-                      ref
-                          .read(authNotifierProvider.notifier)
-                          .login(phoneNumber, passwordController.text);
-                    },
-                  ),
-                ],
+                    ButtonWidget(
+                      text: S.of(context).login,
+                      isLoading: state.isLoading,
+                      onTap: () async {
+                        if (_formKey.currentState!.validate()) {
+                          bool isConnected = await checkInternet();
+                          if (!isConnected) {
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text("No internet connection"),
+                              ),
+                            );
+                            return;
+                          }
+                          ref
+                              .read(authNotifierProvider.notifier)
+                              .login(phoneNumber, passwordController.text);
+                        }
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

@@ -11,6 +11,10 @@ final flightRepositoryProvider = Provider<FlightRepository>((ref) {
   return FlightRepositoryImpl(ApiClient(Dio()));
 });
 
+final flightSearchRequestProvider = StateProvider<FlightSearchRequest?>(
+  (ref) => null,
+);
+
 final flightNotifierProvider =
     StateNotifierProvider<FlightNotifier, AsyncValue<List<FlightModel>>>((ref) {
       return FlightNotifier(ref.read(flightRepositoryProvider));

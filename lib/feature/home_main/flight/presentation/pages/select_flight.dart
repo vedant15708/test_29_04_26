@@ -1,11 +1,15 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_29_04_26/core/router/app_routes.dart';
 import 'package:test_29_04_26/core/router/route_extensions.dart';
+import '../../../../../generated/l10n.dart';
 import '../../../../../values/values/colors.dart';
 import '../../../../../values/values/style.dart' as AppTextStyle;
 import '../../../book/domain/trip_type.dart';
+import '../../data/models/flight_search_request.dart';
 import '../provider/flight_notifier.dart';
 import '../widget/ticket_card.dart';
 
@@ -16,12 +20,16 @@ class SelectFlightScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(flightNotifierProvider);
+    final request = ref.watch(flightSearchRequestProvider);
 
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFFEEDBD2), Color(0xFF7FA8C9)],
+            colors: [
+              AppColor.boardingGradientStart,
+              AppColor.boardingGradientEnd,
+            ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -31,11 +39,11 @@ class SelectFlightScreen extends ConsumerWidget {
             children: [
               _header(context),
               10.verticalSpace,
-              _routeUI(),
+              if (request != null) _routeUI(request),
               10.verticalSpace,
-              _topInfo(tripType),
+              if (request != null) _topInfo(context, tripType, request),
               10.verticalSpace,
-              _economyButton(),
+              _economyButton(context),
               10.verticalSpace,
 
               Expanded(
@@ -47,7 +55,7 @@ class SelectFlightScreen extends ConsumerWidget {
 
                   data: (flights) {
                     if (flights.isEmpty) {
-                      return const Center(child: Text("No flights found"));
+                      return Center(child: Text(S.of(context).noFlightsFound));
                     }
 
                     return ListView.builder(
@@ -55,17 +63,22 @@ class SelectFlightScreen extends ConsumerWidget {
                       itemCount: flights.length,
                       itemBuilder: (_, i) {
                         final f = flights[i];
-                        return FlightTicketCard(
-                          departureTime: f.departureTime,
-                          arrivalTime: f.arrivalTime,
-                          departureCode: f.from,
-                          arrivalCode: f.to,
-                          duration: f.duration,
-                          airline: f.airline,
-                          price: "${f.currency}  ${f.price}",
-                          layover: f.stops == 0
-                              ? "Non-stop"
-                              : "${f.stops} stops(s)",
+                        return GestureDetector(
+                          onTap: () {
+                            context.pushTo(AppRoutes.boardingPass);
+                          },
+                          child: FlightTicketCard(
+                            departureTime: f.departureTime,
+                            arrivalTime: f.arrivalTime,
+                            departureCode: f.from,
+                            arrivalCode: f.to,
+                            duration: f.duration,
+                            airline: f.airline,
+                            price: "${f.currency}  ${f.price}",
+                            layover: f.stops == 0
+                                ? S.of(context).nonStop
+                                : S.of(context).stopsCount(f.stops ?? 0),
+                          ),
                         );
                       },
                     );
@@ -90,24 +103,73 @@ Widget _header(BuildContext context) {
           child: const Icon(Icons.arrow_back),
         ),
         const Spacer(),
-        Text("Select Your Flight", style: AppTextStyle.SemiBold),
+        Text(S.of(context).selectYourFlight, style: AppTextStyle.SemiBold),
         const Spacer(),
       ],
     ),
   );
 }
 
-Widget _routeUI() {
-  return Column(
-    children: [
-      const Icon(Icons.flight, size: 30),
-      6.verticalSpace,
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [_circle("YUL"), _circle("NRT")],
-      ),
-    ],
+Widget _routeUI(FlightSearchRequest request) {
+  return SizedBox(
+    height: 80,
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned.fill(child: CustomPaint(painter: CurvedDashedLinePainter())),
+
+        Positioned(
+          top: 10,
+          child: Transform.rotate(
+            angle: -math.pi / 2,
+            child: const Icon(Icons.flight, size: 22),
+          ),
+        ),
+
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _circle(request.from ?? "YUL"),
+            _circle(request.to ?? "NRT"),
+          ],
+        ),
+      ],
+    ),
   );
+}
+
+class CurvedDashedLinePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.black
+      ..strokeWidth = 1.2
+      ..style = PaintingStyle.stroke;
+
+    final path = Path();
+
+    path.moveTo(0, size.height * 0.6);
+    path.quadraticBezierTo(
+      size.width / 2,
+      size.height * 0.2,
+      size.width,
+      size.height * 0.6,
+    );
+
+    const dashWidth = 6;
+    const dashSpace = 4;
+    final metrics = path.computeMetrics().first;
+    double distance = 0;
+
+    while (distance < metrics.length) {
+      final segment = metrics.extractPath(distance, distance + dashWidth);
+      canvas.drawPath(segment, paint);
+      distance += dashWidth + dashSpace;
+    }
+  }
+
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) => false;
 }
 
 Widget _circle(String text) {
@@ -115,29 +177,36 @@ Widget _circle(String text) {
     padding: EdgeInsets.all(10.w),
     decoration: const BoxDecoration(
       shape: BoxShape.circle,
-      color: Colors.white,
+      color: AppColor.white,
     ),
     child: Text(text),
   );
 }
 
-Widget _topInfo(TripType type) {
+Widget _topInfo(
+  BuildContext context,
+  TripType type,
+  FlightSearchRequest request,
+) {
   if (type == TripType.roundTrip) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _chip(Icons.calendar_today, "Dec 16th 2022"),
+        _chip(Icons.calendar_today, request.departure ?? "Dec 16th"),
         10.horizontalSpace,
-        _chip(Icons.calendar_today, "Dec 20th 2022"),
+        _chip(Icons.calendar_today, request.returnDate ?? "Dec 20th"),
       ],
     );
   } else {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _chip(Icons.calendar_today, "Dec 16th 2022"),
+        _chip(Icons.calendar_today, request.departure ?? "Dec 16th"),
         10.horizontalSpace,
-        _chip(Icons.person, "1 passenger"),
+        _chip(
+          Icons.person,
+          S.of(context).passengersCount(request.passengers ?? 1),
+        ),
       ],
     );
   }
@@ -148,13 +217,13 @@ Widget _chip(IconData icon, String text) {
     padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(20.r),
-      color: Colors.white,
+      color: AppColor.white,
     ),
     child: Row(children: [Icon(icon, size: 14), 6.horizontalSpace, Text(text)]),
   );
 }
 
-Widget _economyButton() {
+Widget _economyButton(BuildContext context) {
   return Container(
     margin: EdgeInsets.symmetric(horizontal: 16.w),
     padding: EdgeInsets.all(12.h),
@@ -164,6 +233,6 @@ Widget _economyButton() {
         colors: [AppColor.primary, AppColor.primaryColorDark],
       ),
     ),
-    child: const Center(child: Text("Economy")),
+    child: Center(child: Text(S.of(context).economy)),
   );
 }

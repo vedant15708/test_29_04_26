@@ -5,4 +5,5 @@ class AppRoutes {
   static const book = '/book';
   static const roundtrip = '/roundtrip';
   static const flight = '/flight';
+  static const boardingPass = '/boarding_pass';
 }
