@@ -2,9 +2,11 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
 import '../../../../../core/network/connectivity/connectivity.dart';
 import '../../../../../core/router/app_routes.dart';
 import '../../../../../core/router/route_extensions.dart';
+import '../../../../../generated/assets.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../../values/values/style.dart' as AppTextStyle;
 import '../../../../../values/values/export.dart';
@@ -54,11 +56,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 top: MediaQuery.of(context).padding.top + 16.h,
                 left: 16.w,
                 right: 16.w,
-                bottom: 20.h,
+                bottom: 60.h,
               ),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [AppColor.primary, AppColor.primaryColorDark],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
               ),
               child: Column(
@@ -78,7 +82,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         S.of(context).createAccount,
                         style: AppTextStyle.Bold.copyWith(
                           color: Colors.white,
-                          fontSize: 24.sp,
+                          fontSize: 22.sp,
                         ),
                       ),
                     ],
@@ -98,7 +102,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       CustomAppTextField(
                         controller: FullName,
                         hintText: "Jessica Roy",
-                        prefixIcon: Icons.person,
+                        prefixIcon: Assets.icons.person.path,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return "Full Name is required";
@@ -111,7 +115,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       CustomAppTextField(
                         controller: email,
                         hintText: "jessicaroy123@gmail.com",
-                        prefixIcon: Icons.alternate_email,
+                        prefixIcon: Assets.icons.email.path,
                         validator: (value) {
                           if (value == null || value.isEmpty)
                             return "Email is required";
@@ -125,27 +129,65 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       ),
 
                       _label("Mobile"),
-                      CustomAppTextField(
-                        controller: mobileController,
-                        hintText: "+1 314-749-2453",
-                        prefixIcon: Icons.phone,
-                        keyboardType: TextInputType.phone,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
-                        ],
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Mobile number is required";
-                          }
-                          return null;
-                        },
+                      Container(
+                        decoration: BoxDecoration(
+                          color: AppColor.textfield,
+                          borderRadius: BorderRadius.circular(14.r),
+                        ),
+                        child: Row(
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 12.w),
+                              child: Icon(
+                                Icons.phone,
+                                size: 20.sp,
+                                color: AppColor.black,
+                              ),
+                            ),
+                            Container(
+                              height: 20.h,
+                              width: 1,
+                              color: AppColor.grey400,
+                            ),
+                            Expanded(
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                                child: IntlPhoneField(
+                                  initialCountryCode: 'US',
+                                  showCountryFlag: false,
+                                  onChanged: (phone) {
+                                    mobileController.text =
+                                        phone.completeNumber;
+                                  },
+                                  validator: (phone) {
+                                    if (phone == null || phone.number.isEmpty) {
+                                      return 'Mobile number is required';
+                                    }
+                                    return null;
+                                  },
+                                  decoration: InputDecoration(
+                                    hintText: '314-749-2453',
+                                    hintStyle: AppTextStyle.regular.copyWith(
+                                      color: AppColor.black,
+                                    ),
+                                    border: InputBorder.none,
+                                    contentPadding: EdgeInsets.symmetric(
+                                      vertical: 14.h,
+                                    ),
+                                    counterText: "",
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
 
                       _label("Password"),
                       CustomAppTextField(
                         controller: passwordController,
                         obscureText: !isPasswordVisible,
-                        prefixIcon: Icons.lock,
+                        prefixIcon: Assets.icons.lock.path,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return "Password is required";
@@ -169,7 +211,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       _label("Password"),
                       CustomAppTextField(
                         obscureText: !isPasswordVisible,
-                        prefixIcon: Icons.lock,
+                        prefixIcon: Assets.icons.lock.path,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return "Please confirm your password";
@@ -197,15 +239,46 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                       Row(
                         children: [
-                          Checkbox(
-                            activeColor: AppColor.primaryColorDark,
-                            value: isChecked,
-                            onChanged: (value) {
+                          GestureDetector(
+                            onTap: () {
                               setState(() {
-                                isChecked = value ?? false;
+                                isChecked = !isChecked;
                               });
                             },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              width: 22.w,
+                              height: 22.w,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(6.r),
+                                gradient: isChecked
+                                    ? const LinearGradient(
+                                        colors: [
+                                          AppColor.primary,
+                                          AppColor.primaryColorDark,
+                                        ],
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                      )
+                                    : null,
+                                color: isChecked ? null : Colors.transparent,
+                                border: Border.all(
+                                  color: isChecked
+                                      ? Colors.transparent
+                                      : AppColor.grey400,
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: isChecked
+                                  ? const Icon(
+                                      Icons.check,
+                                      size: 16,
+                                      color: Colors.white,
+                                    )
+                                  : null,
+                            ),
                           ),
+                          12.horizontalSpace,
                           Expanded(
                             child: Text.rich(
                               TextSpan(

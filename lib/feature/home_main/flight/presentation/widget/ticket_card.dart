@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FlightTicketCard extends StatelessWidget {
   final String? departureTime;
@@ -59,7 +60,7 @@ class FlightTicketCard extends StatelessWidget {
                         size: 22,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    4.verticalSpace,
                     Text(
                       duration ?? "--",
                       style: const TextStyle(
@@ -80,15 +81,13 @@ class FlightTicketCard extends StatelessWidget {
               ],
             ),
             if (layover != null && layover!.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              8.verticalSpace,
               Text(
                 layover!,
                 style: const TextStyle(fontSize: 12, color: Colors.grey),
               ),
             ],
-            const SizedBox(height: 24),
-            const DashedLine(),
-            const SizedBox(height: 24),
+            40.verticalSpace,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

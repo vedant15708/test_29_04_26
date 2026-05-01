@@ -35,9 +35,10 @@ abstract class AppColor {
   static const Color bookButtonGradientStart = Color(0xFF75A9ED);
   static const Color bookButtonGradientEnd = Color(0xFF3872DA);
 
-  static const Color boardingGradientStart = Color(0xFFEEDBD2);
-  static const Color boardingGradientEnd = Color(0xFF7FA8C9);
+  static const Color boardingGradientStart = Color(0xFFFCFCFE);
+  static const Color boardingGradientEnd = Color(0xFFA3BFF3);
 
-  static const Color boardingButtonGradientStart = Color(0xFF7FB3FF);
-  static const Color boardingButtonGradientEnd = Color(0xFF2D6CDF);
+  static const Color boardingButtonGradientStart = Color(0xFF81C6ED);
+  static const Color boardingButtonGradientEnd = Color(0xFF346AD2);
+  static const Color hometext = Color(0xFF180686);
 }

@@ -75,9 +75,6 @@ class SelectFlightScreen extends ConsumerWidget {
                             duration: f.duration,
                             airline: f.airline,
                             price: "${f.currency}  ${f.price}",
-                            layover: f.stops == 0
-                                ? S.of(context).nonStop
-                                : S.of(context).stopsCount(f.stops ?? 0),
                           ),
                         );
                       },
@@ -119,9 +116,9 @@ Widget _routeUI(FlightSearchRequest request) {
         Positioned.fill(child: CustomPaint(painter: CurvedDashedLinePainter())),
 
         Positioned(
-          top: 10,
+          top: 22,
           child: Transform.rotate(
-            angle: -math.pi / 2,
+            angle: math.pi / 2,
             child: const Icon(Icons.flight, size: 22),
           ),
         ),
@@ -233,6 +230,11 @@ Widget _economyButton(BuildContext context) {
         colors: [AppColor.primary, AppColor.primaryColorDark],
       ),
     ),
-    child: Center(child: Text(S.of(context).economy)),
+    child: Center(
+      child: Text(
+        S.of(context).economy,
+        style: TextStyle(color: AppColor.white),
+      ),
+    ),
   );
 }

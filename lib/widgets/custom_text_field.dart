@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import '../values/values/colors.dart';
 import '../values/values/style.dart' as AppTextStyle;
 
@@ -8,7 +9,7 @@ class CustomAppTextField extends StatelessWidget {
   final TextEditingController? controller;
   final String? hintText;
   final bool obscureText;
-  final IconData? prefixIcon;
+  final String? prefixIcon;
   final Widget? suffixIcon;
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
@@ -38,7 +39,12 @@ class CustomAppTextField extends StatelessWidget {
           if (prefixIcon != null) ...[
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Icon(prefixIcon, size: 20.sp, color: Colors.black),
+              child: SvgPicture.asset(
+                prefixIcon!,
+                width: 20.w,
+                height: 20.h,
+                color: Colors.black,
+              ),
             ),
 
             Container(height: 20.h, width: 1, color: Colors.grey.shade400),

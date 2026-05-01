@@ -88,7 +88,7 @@ class _BookScreenState extends ConsumerState<BookScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     GestureDetector(
-                      onTap: () => Navigator.pop(context),
+                      onTap: () => context.goTo(AppRoutes.home),
                       child: const Icon(Icons.arrow_back_ios_new, size: 20),
                     ),
                     Text(

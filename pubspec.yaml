@@ -48,6 +48,7 @@ dependencies:
   json_annotation: ^4.8.1
   connectivity_plus: ^7.1.1
   qr_flutter: ^4.1.0
+  flutter_svg: ^2.2.4
 
 
 
@@ -81,7 +82,7 @@ flutter:
   assets:
     - assets/fonts/fonts/
     - assets/images/
-    - assets/
+    - assets/icons/
     - assets/fonts/
   fonts:
     - family: MyriadPro

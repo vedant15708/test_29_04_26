@@ -37,8 +37,12 @@ class BoardingPassModel {
     this.qrCode,
   });
 
-  factory BoardingPassModel.fromJson(Map<String, dynamic> json) =>
-      _$BoardingPassModelFromJson(json);
+  factory BoardingPassModel.fromJson(Map<String, dynamic> json) {
+    if (json.containsKey('data') && json['data'] is Map<String, dynamic>) {
+      return _$BoardingPassModelFromJson(json['data'] as Map<String, dynamic>);
+    }
+    return _$BoardingPassModelFromJson(json);
+  }
   Map<String, dynamic> toJson() => _$BoardingPassModelToJson(this);
 }
 

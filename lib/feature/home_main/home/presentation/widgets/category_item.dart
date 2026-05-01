@@ -1,10 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../values/values/style.dart' as AppTextStyle;
 import '../../../../../values/values/export.dart';
 
 class CategoryItem extends StatelessWidget {
-  final IconData icon;
+  final dynamic icon;
   final String title;
 
   const CategoryItem({super.key, required this.icon, required this.title});
@@ -18,11 +19,52 @@ class CategoryItem extends StatelessWidget {
           width: 60.h,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white,
+            color: AppColor.white,
           ),
-          child: Icon(icon, color: AppColor.primaryColorDark),
+          child: icon is IconData
+              ? Icon(icon as IconData, color: AppColor.primaryColorDark)
+              : icon is String
+              ? (icon.startsWith('http') || icon.startsWith('https'))
+                    ? icon.endsWith('.svg')
+                          ? Padding(
+                              padding: EdgeInsets.all(12.r),
+                              child: SvgPicture.network(
+                                icon as String,
+                                fit: BoxFit.contain,
+                              ),
+                            )
+                          : ClipRRect(
+                              borderRadius: BorderRadius.circular(30.r),
+                              child: Image.network(
+                                icon as String,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    const Icon(
+                                      Icons.category,
+                                      color: AppColor.primaryColorDark,
+                                    ),
+                              ),
+                            )
+                    : icon.endsWith('.svg')
+                    ? Padding(
+                        padding: EdgeInsets.all(12.r),
+                        child: SvgPicture.asset(
+                          icon as String,
+                          fit: BoxFit.contain,
+                        ),
+                      )
+                    : Image.asset(
+                        icon as String,
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Icon(
+                              Icons.category,
+                              color: AppColor.primaryColorDark,
+                            ),
+                      )
+              : const Icon(Icons.category, color: AppColor.primaryColorDark),
         ),
-        SizedBox(height: 6.h),
+        6.verticalSpace,
         Text(title, style: AppTextStyle.regular),
       ],
     );

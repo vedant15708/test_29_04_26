@@ -1,7 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:test_29_04_26/core/router/app_routes.dart';
+import 'package:test_29_04_26/core/router/route_extensions.dart';
 
 import '../../../../../generated/l10n.dart';
 import '../../../../../values/values/colors.dart';
@@ -34,7 +38,7 @@ class BoardingPassScreen extends ConsumerWidget {
                 child: Row(
                   children: [
                     GestureDetector(
-                      onTap: () => Navigator.pop(context),
+                      onTap: () => context.goTo(AppRoutes.flight),
                       child: const Icon(Icons.arrow_back),
                     ),
                     const Spacer(),
@@ -58,32 +62,35 @@ class BoardingPassScreen extends ConsumerWidget {
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
                   error: (err, stack) => Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.error_outline,
-                            color: AppColor.red,
-                            size: 48,
-                          ),
-                          16.verticalSpace,
-                          Text(
-                            S.of(context).failedToLoadBoardingPass,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.bold,
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      child: Padding(
+                        padding: const EdgeInsets.all(20.0),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.error_outline,
+                              color: AppColor.red,
+                              size: 48,
                             ),
-                          ),
-                          8.verticalSpace,
-                          Text(
-                            err.toString(),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: AppColor.grey),
-                          ),
-                        ],
+                            16.verticalSpace,
+                            Text(
+                              S.of(context).failedToLoadBoardingPass,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            8.verticalSpace,
+                            Text(
+                              err.toString(),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: AppColor.grey),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -150,31 +157,37 @@ class BoardingPassScreen extends ConsumerWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            children: [
-                              if (data.airlineLogo != null &&
-                                  data.airlineLogo!.startsWith("http"))
-                                Image.network(
-                                  data.airlineLogo!,
-                                  width: 24.w,
-                                  height: 24.w,
-                                )
-                              else
-                                Icon(
-                                  Icons.flight_takeoff,
-                                  color: AppColor.red,
-                                  size: 24.w,
+                          Expanded(
+                            child: Row(
+                              children: [
+                                if (data.airlineLogo != null &&
+                                    data.airlineLogo!.startsWith("http"))
+                                  Image.network(
+                                    data.airlineLogo!,
+                                    width: 24.w,
+                                    height: 24.w,
+                                  )
+                                else
+                                  Icon(
+                                    Icons.flight_takeoff,
+                                    color: AppColor.red,
+                                    size: 24.w,
+                                  ),
+                                8.horizontalSpace,
+                                Expanded(
+                                  child: Text(
+                                    data.airline ?? S.of(context).airline,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14.sp,
+                                      color: AppColor.darkNavy,
+                                    ),
+                                  ),
                                 ),
-                              8.horizontalSpace,
-                              Text(
-                                data.airline ?? S.of(context).airline,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14.sp,
-                                  color: AppColor.darkNavy,
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                           Text(
                             data.flight?.date ?? S.of(context).date,
@@ -198,10 +211,13 @@ class BoardingPassScreen extends ConsumerWidget {
                           ),
                           Column(
                             children: [
-                              Icon(
-                                Icons.flight,
-                                color: AppColor.darkNavy,
-                                size: 28.w,
+                              Transform.rotate(
+                                angle: math.pi / 2,
+                                child: Icon(
+                                  Icons.flight,
+                                  color: AppColor.darkNavy,
+                                  size: 28.w,
+                                ),
                               ),
                               4.verticalSpace,
                               Text(

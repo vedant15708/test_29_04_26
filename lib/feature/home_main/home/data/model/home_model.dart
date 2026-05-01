@@ -129,10 +129,24 @@ class ExploreDestinations {
   });
 
   ExploreDestinations.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+    if (json['id'] != null) {
+      if (json['id'] is int) {
+        id = json['id'];
+      } else if (json['id'] is num) {
+        id = (json['id'] as num).toInt();
+      } else if (json['id'] is String) {
+        id = int.tryParse(json['id'] as String);
+      }
+    }
     city = json['city'];
     country = json['country'];
-    rating = json['rating'];
+    if (json['rating'] != null) {
+      if (json['rating'] is num) {
+        rating = (json['rating'] as num).toDouble();
+      } else if (json['rating'] is String) {
+        rating = double.tryParse(json['rating'] as String);
+      }
+    }
     image = json['image'];
   }
 
@@ -165,10 +179,26 @@ class BestOffers {
   });
 
   BestOffers.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+    if (json['id'] != null) {
+      if (json['id'] is int) {
+        id = json['id'];
+      } else if (json['id'] is num) {
+        id = (json['id'] as num).toInt();
+      } else if (json['id'] is String) {
+        id = int.tryParse(json['id'] as String);
+      }
+    }
     city = json['city'];
     country = json['country'];
-    price = json['price'];
+    if (json['price'] != null) {
+      if (json['price'] is int) {
+        price = json['price'];
+      } else if (json['price'] is num) {
+        price = (json['price'] as num).toInt();
+      } else if (json['price'] is String) {
+        price = int.tryParse(json['price'] as String);
+      }
+    }
     currency = json['currency'];
     image = json['image'];
   }

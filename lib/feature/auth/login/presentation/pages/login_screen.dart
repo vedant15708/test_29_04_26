@@ -117,6 +117,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           border: InputBorder.none,
                           hintText: 'Enter phone number',
                           counterText: "",
+                          contentPadding: EdgeInsets.symmetric(vertical: 12),
                         ),
                       ),
                     ),

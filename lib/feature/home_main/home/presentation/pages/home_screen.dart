@@ -84,17 +84,16 @@ class HomeScreen extends ConsumerWidget {
                               style: AppTextStyle.SemiBold.copyWith(
                                 fontSize: 16.sp,
                               ),
-                            ).wrapCenter(),
+                            ),
                           ],
                         ),
                         const Icon(Icons.notifications_none),
-                        5.horizontalSpace,
-                        GestureDetector(
-                          onTap: () {
-                            ref.read(logoutNotifierProvider.notifier).logout(1);
-                          },
-                          child: const Icon(Icons.logout),
-                        ),
+                        // GestureDetector(
+                        //   onTap: () {
+                        //     ref.read(logoutNotifierProvider.notifier).logout(1);
+                        //   },
+                        //   child: const Icon(Icons.logout),
+                        // ),
                       ],
                     ),
 
@@ -117,8 +116,8 @@ class HomeScreen extends ConsumerWidget {
                           child: Text(
                             S.of(context).discoverCountry,
                             style: AppTextStyle.Bold.copyWith(
-                              color: Colors.black,
-                              fontSize: 18.sp,
+                              color: AppColor.hometext,
+                              fontSize: 30.sp,
                             ),
                           ),
                         ),
@@ -191,23 +190,23 @@ class HomeScreen extends ConsumerWidget {
               );
             },
           ),
-        ),
+        ).wrapPaddingRight(20),
       ),
     );
   }
 
-  IconData _mapServiceIcon(String name) {
+  String _mapServiceIcon(String name) {
     switch (name.toLowerCase()) {
       case 'flight':
-        return Icons.flight;
+        return Assets.icons.flight.path;
       case 'train':
-        return Icons.train;
+        return Assets.icons.train.path;
       case 'car':
-        return Icons.directions_car;
+        return Assets.icons.car.path;
       case 'hotel':
-        return Icons.hotel;
+        return Assets.icons.hotel.path;
       default:
-        return Icons.category;
+        return Assets.icons.flight.path;
     }
   }
 
